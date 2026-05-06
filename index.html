@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>婚礼请帖 - 我们结婚了</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold: #c9a96e;
+  --gold-light: #e8d5a3;
+  --red: #a31e39;
+  --red-dark: #7a1529;
+  --bg: #fefaf3;
+  --text: #3a2a1a;
+  --text-light: #8b7355;
+}
+
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== Cover Page ===== */
+.cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #fef9f3 0%, #fdf0e3 40%, #fbe8d6 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 40px 20px;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 20% 30%, rgba(201,169,110,0.15) 0%, transparent 50%),
+              radial-gradient(circle at 80% 60%, rgba(163,30,57,0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.cover-top-decor {
+  font-size: 14px;
+  color: var(--gold);
+  letter-spacing: 6px;
+  margin-bottom: 48px;
+  animation: fadeInDown 1.2s ease;
+}
+
+.cover-ring {
+  width: 100px;
+  height: 100px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 48px;
+  position: relative;
+  animation: pulse 3s ease infinite;
+}
+
+.cover-ring::after {
+  content: '囍';
+  font-size: 28px;
+  color: var(--red);
+  font-weight: bold;
+}
+
+.cover-names {
+  font-size: 36px;
+  font-weight: bold;
+  color: var(--red-dark);
+  letter-spacing: 8px;
+  margin-bottom: 16px;
+  animation: fadeInUp 1s ease;
+}
+
+.cover-heart {
+  font-size: 20px;
+  color: var(--gold);
+  margin-bottom: 16px;
+  animation: fadeIn 1.5s ease;
+}
+
+.cover-date {
+  font-size: 16px;
+  color: var(--text-light);
+  letter-spacing: 4px;
+  animation: fadeInUp 1.4s ease;
+}
+
+.cover-scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: bounce 2s ease infinite;
+  color: var(--text-light);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.cover-scroll-hint span {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-right: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  transform: rotate(45deg);
+  margin-top: 8px;
+  opacity: 0.6;
+}
+
+/* ===== Section Common ===== */
+.section {
+  min-height: 100vh;
+  padding: 60px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.section-label {
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: 26px;
+  color: var(--red-dark);
+  margin-bottom: 36px;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+/* ===== Photo Gallery ===== */
+.gallery {
+  background: linear-gradient(180deg, #fefaf3, #fdf3e8, #fefaf3);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.gallery-item {
+  aspect-ratio: 3/4;
+  background: linear-gradient(135deg, #f0e0d0, #e8d0c0);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--text-light);
+  letter-spacing: 2px;
+  border: 1px solid rgba(201,169,110,0.3);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-item:active {
+  transform: scale(0.96);
+}
+
+.gallery-item.placeholder {
+  background: linear-gradient(135deg, #f5ede0, #ede0d0);
+  border: 2px dashed rgba(201,169,110,0.4);
+}
+
+.gallery-tip {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--text-light);
+  letter-spacing: 2px;
+}
+
+/* ===== Invitation Text ===== */
+.invitation {
+  background: linear-gradient(180deg, #fefaf3, #fef8f0, #fefaf3);
+  text-align: center;
+}
+
+.invitation-text {
+  max-width: 340px;
+  line-height: 2.2;
+  font-size: 16px;
+  color: var(--text);
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.invitation-highlight {
+  color: var(--red);
+  font-weight: bold;
+  font-size: 20px;
+  margin: 24px 0;
+  letter-spacing: 4px;
+}
+
+/* ===== Wedding Details ===== */
+.details {
+  background: linear-gradient(180deg, #fefaf3, #fdf3e8, #fefaf3);
+}
+
+.detail-card {
+  background: white;
+  border-radius: 12px;
+  padding: 32px 24px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  border: 1px solid rgba(201,169,110,0.2);
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(201,169,110,0.15);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-icon {
+  font-size: 28px;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+
+.detail-content {
+  text-align: left;
+}
+
+.detail-label {
+  font-size: 12px;
+  color: var(--text-light);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.detail-value {
+  font-size: 16px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ===== RSVP Form ===== */
+.rsvp {
+  background: linear-gradient(180deg, #fefaf3, #fef8f0, #fefaf3);
+}
+
+.rsvp-form {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  border-radius: 12px;
+  padding: 32px 24px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  border: 1px solid rgba(201,169,110,0.2);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e0d5c5;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+  background: #fefcf9;
+  transition: border-color 0.3s ease;
+  -webkit-appearance: none;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.btn-rsvp {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 50px;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  box-shadow: 0 4px 15px rgba(163,30,57,0.3);
+}
+
+.btn-rsvp:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 8px rgba(163,30,57,0.2);
+}
+
+.rsvp-success {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.rsvp-success .icon {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.rsvp-success .msg {
+  font-size: 18px;
+  color: var(--text);
+  letter-spacing: 2px;
+  line-height: 1.8;
+}
+
+.rsvp-toggle {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.rsvp-toggle-btn {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #e0d5c5;
+  border-radius: 50px;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+}
+
+.rsvp-toggle-btn.active.coming {
+  border-color: var(--red);
+  background: rgba(163,30,57,0.06);
+  color: var(--red);
+  font-weight: bold;
+}
+
+.rsvp-toggle-btn.active.not-coming {
+  border-color: #888;
+  background: rgba(0,0,0,0.03);
+  color: #555;
+}
+
+/* ===== Admin Panel ===== */
+.admin-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--bg);
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.admin-overlay.show {
+  display: block;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(201,169,110,0.3);
+}
+
+.admin-title {
+  font-size: 20px;
+  color: var(--red-dark);
+  letter-spacing: 2px;
+}
+
+.admin-close {
+  padding: 8px 16px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  background: transparent;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px 12px;
+  text-align: center;
+  border: 1px solid rgba(201,169,110,0.2);
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--red-dark);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+.guest-list {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid rgba(201,169,110,0.2);
+  overflow: hidden;
+}
+
+.guest-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0ebe0;
+}
+
+.guest-item:last-child {
+  border-bottom: none;
+}
+
+.guest-name {
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.guest-info {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.guest-status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.guest-status.coming {
+  background: rgba(163,30,57,0.1);
+  color: var(--red);
+}
+
+.guest-status.not-coming {
+  background: rgba(0,0,0,0.05);
+  color: #888;
+}
+
+.admin-empty {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-light);
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+/* ===== Admin Entry ===== */
+.admin-entry {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  opacity: 0.3;
+  font-size: 12px;
+  color: var(--text-light);
+  transition: opacity 0.3s ease;
+}
+
+.admin-entry:active {
+  opacity: 1;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,169,110,0.3); }
+  50% { box-shadow: 0 0 0 20px rgba(201,169,110,0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-light);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+/* ===== Photo Viewer ===== */
+.viewer-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewer-overlay.show {
+  display: flex;
+}
+
+.viewer-overlay img {
+  max-width: 95vw;
+  max-height: 85vh;
+  border-radius: 4px;
+}
+
+.viewer-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 360px) {
+  .cover-names { font-size: 28px; }
+  .section { padding: 40px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER ==================== -->
+<section class="cover" id="cover">
+  <div class="cover-top-decor">WEDDING INVITATION</div>
+  <div class="cover-ring"></div>
+  <div class="cover-names">新郎 & 新娘</div>
+  <div class="cover-heart">♥</div>
+  <div class="cover-date">2026年 · 夏 · 吉日</div>
+  <div class="cover-scroll-hint">
+    向上滑动
+    <span></span>
+  </div>
+</section>
+
+<!-- ==================== GALLERY ==================== -->
+<section class="section gallery" id="gallery">
+  <div class="section-label">SWEET MEMORIES</div>
+  <div class="section-title">甜蜜时刻</div>
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- Photos loaded via JS -->
+  </div>
+  <div class="gallery-tip">轻触图片查看大图</div>
+</section>
+
+<!-- ==================== INVITATION ==================== -->
+<section class="section invitation" id="invitation">
+  <div class="section-label">YOU ARE INVITED</div>
+  <div class="section-title">邀 请 函</div>
+  <div class="invitation-text">
+    <p>我们将在<br>
+    <span class="invitation-highlight">2026年X月X日</span><br>
+    迎来人生中最重要的时刻</p>
+    <br>
+    <p>携着彼此的承诺与深情<br>
+    我们诚挚邀请您<br>
+    出席我们的婚礼</p>
+    <br>
+    <p>您的到来<br>
+    将是这场婚礼最美的风景</p>
+  </div>
+</section>
+
+<!-- ==================== DETAILS ==================== -->
+<section class="section details" id="details">
+  <div class="section-label">SAVE THE DATE</div>
+  <div class="section-title">婚礼详情</div>
+  <div class="detail-card">
+    <div class="detail-row">
+      <div class="detail-icon">📅</div>
+      <div class="detail-content">
+        <div class="detail-label">日期</div>
+        <div class="detail-value">2026年X月X日 星期X</div>
+      </div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-icon">⏰</div>
+      <div class="detail-content">
+        <div class="detail-label">时间</div>
+        <div class="detail-value">上午 10:00 迎宾<br>中午 12:00 开席</div>
+      </div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-icon">📍</div>
+      <div class="detail-content">
+        <div class="detail-label">地点</div>
+        <div class="detail-value">XX酒店 XX厅</div>
+      </div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-icon">💌</div>
+      <div class="detail-content">
+        <div class="detail-label">联系电话</div>
+        <div class="detail-value">138-XXXX-XXXX（新郎）<br>139-XXXX-XXXX（新娘）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RSVP ==================== -->
+<section class="section rsvp" id="rsvp">
+  <div class="section-label">RESPONSE</div>
+  <div class="section-title">回 执</div>
+
+  <!-- Form -->
+  <form class="rsvp-form" id="rsvpForm">
+    <div class="form-group">
+      <label class="form-label">请问您能来吗？</label>
+      <div class="rsvp-toggle" id="rsvpToggle">
+        <button type="button" class="rsvp-toggle-btn" data-value="coming">🌹 一定到场</button>
+        <button type="button" class="rsvp-toggle-btn" data-value="not-coming">💐 遥送祝福</button>
+      </div>
+      <input type="hidden" name="attending" id="attendingInput" value="">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">您的姓名</label>
+      <input class="form-input" type="text" name="name" placeholder="请输入姓名" required>
+    </div>
+
+    <div class="form-group" id="guestCountGroup" style="display:none;">
+      <label class="form-label">同行人数（含自己）</label>
+      <select class="form-select" name="guests">
+        <option value="1">1 人</option>
+        <option value="2">2 人</option>
+        <option value="3">3 人</option>
+        <option value="4">4 人</option>
+        <option value="5">5 人</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">祝福留言</label>
+      <textarea class="form-textarea" name="message" placeholder="写下您的祝福吧～"></textarea>
+    </div>
+
+    <button type="submit" class="btn-rsvp">提 交 回 执</button>
+  </form>
+
+  <!-- Success -->
+  <div class="rsvp-success" id="rsvpSuccess">
+    <div class="icon">🎉</div>
+    <div class="msg">
+      回执已收到！<br>
+      感谢您的祝福与回应<br>
+      <br>
+      <small>期待在婚礼上与您相见</small>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="footer">
+  <p>♥ 新郎 & 新娘 ♥</p>
+  <p style="margin-top: 8px;">期待与您分享幸福时刻</p>
+</div>
+
+<!-- ==================== ADMIN ENTRY ==================== -->
+<div class="admin-entry" id="adminEntry">📊 管理</div>
+
+<!-- ==================== ADMIN PANEL ==================== -->
+<div class="admin-overlay" id="adminPanel">
+  <div class="admin-header">
+    <div class="admin-title">📋 回执统计</div>
+    <button class="admin-close" id="adminClose">✕ 关闭</button>
+  </div>
+  <div class="admin-stats">
+    <div class="stat-card">
+      <div class="stat-number" id="statTotal">0</div>
+      <div class="stat-label">总邀请</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="statComing">0</div>
+      <div class="stat-label">确认到场</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="statNotComing">0</div>
+      <div class="stat-label">无法到场</div>
+    </div>
+  </div>
+  <div class="guest-list" id="guestList">
+    <div class="admin-empty">暂无回执数据</div>
+  </div>
+  <div style="margin-top:20px;text-align:center;">
+    <button class="admin-close" id="exportBtn" style="margin-right:10px;">📥 导出</button>
+    <button class="admin-close" id="clearBtn" style="color:var(--red);border-color:var(--red);">🗑 清空数据</button>
+  </div>
+</div>
+
+<!-- ==================== PHOTO VIEWER ==================== -->
+<div class="viewer-overlay" id="photoViewer">
+  <button class="viewer-close" id="viewerClose">✕</button>
+  <img src="" alt="" id="viewerImg">
+</div>
+
+<script>
+// ==================== DATA STORE ====================
+const STORE_KEY = 'wedding_rsvp_data';
+
+function loadRSVPs() {
+  try {
+    return JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+  } catch { return []; }
+}
+
+function saveRSVPs(data) {
+  localStorage.setItem(STORE_KEY, JSON.stringify(data));
+}
+
+// ==================== PHOTO GALLERY ====================
+const photoPlaceholders = [
+  { src: '', label: '照片 1' },
+  { src: '', label: '照片 2' },
+  { src: '', label: '照片 3' },
+  { src: '', label: '照片 4' },
+  { src: '', label: '照片 5' },
+  { src: '', label: '照片 6' },
+];
+
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = photoPlaceholders.map((p, i) => `
+    <div class="gallery-item${p.src ? '' : ' placeholder'}" data-index="${i}" onclick="openViewer(${i})">
+      ${p.src ? `<img src="${p.src}" alt="${p.label}">` : `<span>${p.label}</span>`}
+    </div>
+  `).join('');
+}
+
+function openViewer(index) {
+  const photo = photoPlaceholders[index];
+  if (!photo.src) {
+    alert('请替换为您的婚纱照/生活照。\n编辑 galleryData 中的 src 替换图片地址。');
+    return;
+  }
+  document.getElementById('viewerImg').src = photo.src;
+  document.getElementById('photoViewer').classList.add('show');
+}
+
+document.getElementById('viewerClose').addEventListener('click', () => {
+  document.getElementById('photoViewer').classList.remove('show');
+});
+
+document.getElementById('photoViewer').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('show');
+});
+
+// ==================== RSVP FORM ====================
+const attendingInput = document.getElementById('attendingInput');
+const guestCountGroup = document.getElementById('guestCountGroup');
+const rsvpToggle = document.getElementById('rsvpToggle');
+
+rsvpToggle.addEventListener('click', function(e) {
+  const btn = e.target.closest('.rsvp-toggle-btn');
+  if (!btn) return;
+  const value = btn.dataset.value;
+
+  attendingInput.value = value;
+  document.querySelectorAll('.rsvp-toggle-btn').forEach(b => {
+    b.classList.remove('active', 'coming', 'not-coming');
+  });
+  btn.classList.add('active', value === 'coming' ? 'coming' : 'not-coming');
+
+  guestCountGroup.style.display = value === 'coming' ? 'block' : 'none';
+  if (value !== 'coming') {
+    document.querySelector('[name="guests"]').value = '1';
+  }
+});
+
+document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  if (!attendingInput.value) {
+    alert('请选择是否参加');
+    return;
+  }
+
+  const formData = new FormData(this);
+  const record = {
+    id: Date.now(),
+    name: formData.get('name').trim(),
+    attending: formData.get('attending'),
+    guests: formData.get('attending') === 'coming' ? parseInt(formData.get('guests')) : 0,
+    message: formData.get('message').trim(),
+    time: new Date().toLocaleString('zh-CN'),
+  };
+
+  const data = loadRSVPs();
+  data.push(record);
+  saveRSVPs(data);
+
+  // Show success
+  document.getElementById('rsvpForm').style.display = 'none';
+  document.getElementById('rsvpSuccess').style.display = 'block';
+
+  // Scroll to success
+  document.getElementById('rsvpSuccess').scrollIntoView({ behavior: 'smooth' });
+});
+
+// ==================== ADMIN PANEL ====================
+function renderAdmin() {
+  const data = loadRSVPs();
+  const coming = data.filter(r => r.attending === 'coming');
+  const notComing = data.filter(r => r.attending === 'not-coming');
+
+  document.getElementById('statTotal').textContent = data.length;
+  document.getElementById('statComing').textContent = coming.length;
+  document.getElementById('statNotComing').textContent = notComing.length;
+
+  // Total guests
+  const totalGuests = coming.reduce((sum, r) => sum + (r.guests || 1), 0);
+
+  const list = document.getElementById('guestList');
+  if (data.length === 0) {
+    list.innerHTML = '<div class="admin-empty">暂无回执数据</div>';
+  } else {
+    list.innerHTML = `
+      <div class="guest-item" style="background:rgba(201,169,110,0.08);font-weight:bold;">
+        <div>
+          <div class="guest-name">👥 预计到场人数</div>
+          <div class="guest-info">${coming.length} 组 · 共 ${totalGuests} 人</div>
+        </div>
+        <div class="guest-status coming">${totalGuests} 人</div>
+      </div>
+      ${data.slice().reverse().map(r => `
+        <div class="guest-item">
+          <div>
+            <div class="guest-name">${escapeHtml(r.name)}${r.attending === 'coming' ? ' · ' + (r.guests || 1) + '人' : ''}</div>
+            <div class="guest-info">${r.message ? escapeHtml(r.message) : '（无留言）'} · ${r.time}</div>
+          </div>
+          <div class="guest-status ${r.attending === 'coming' ? 'coming' : 'not-coming'}">${r.attending === 'coming' ? '到场' : '无法到场'}</div>
+        </div>
+      `).join('')}
+    `;
+  }
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// Admin entry
+let adminClickCount = 0;
+let adminClickTimer = null;
+
+document.getElementById('adminEntry').addEventListener('click', function() {
+  adminClickCount++;
+  if (adminClickCount === 1) {
+    // Single tap
+    adminClickTimer = setTimeout(() => {
+      if (adminClickCount === 1) {
+        const pwd = prompt('请输入管理密码：');
+        if (pwd === '1314') {
+          showAdmin();
+        } else if (pwd !== null) {
+          alert('密码错误');
+        }
+      }
+      adminClickCount = 0;
+    }, 300);
+  } else if (adminClickCount >= 3) {
+    clearTimeout(adminClickTimer);
+    adminClickCount = 0;
+    showAdmin();
+  }
+});
+
+function showAdmin() {
+  renderAdmin();
+  document.getElementById('adminPanel').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+document.getElementById('adminClose').addEventListener('click', () => {
+  document.getElementById('adminPanel').classList.remove('show');
+  document.body.style.overflow = '';
+});
+
+// Export
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const data = loadRSVPs();
+  if (data.length === 0) { alert('暂无数据'); return; }
+
+  let csv = '姓名,是否参加,同行人数,留言,提交时间\n';
+  data.forEach(r => {
+    csv += `${r.name},${r.attending === 'coming' ? '到场' : '无法到场'},${r.guests || 0},"${r.message || ''}","${r.time}"\n`;
+  });
+
+  const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '婚礼回执统计.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+// Clear data
+document.getElementById('clearBtn').addEventListener('click', () => {
+  if (confirm('确定要清空所有回执数据吗？此操作不可恢复。')) {
+    if (confirm('再次确认：清空所有数据？')) {
+      localStorage.removeItem(STORE_KEY);
+      renderAdmin();
+    }
+  }
+});
+
+// ==================== INIT ====================
+renderGallery();
+
+// Smooth scroll on mobile
+let touchStartY = 0;
+
+document.addEventListener('touchstart', function(e) {
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+// Keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('adminPanel').classList.remove('show');
+    document.body.style.overflow = '';
+    document.getElementById('photoViewer').classList.remove('show');
+  }
+});
+</script>
+
+</body>
+</html>
